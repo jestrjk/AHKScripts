@@ -1,0 +1,28 @@
+﻿#NoEnv  ; Recommended for performance and compatibility with future AutoHotkey releases.
+; #Warn  ; Enable warnings to assist with detecting common errors.
+SendMode Input  ; Recommended for new scripts due to its superior speed and reliability.
+SetWorkingDir %A_ScriptDir%  ; Ensures a consistent starting directory.
+
+
+#SingleInstance force
+#MaxThreadsPerHotkey 2
+
+RepeatKey := 0
+
+`::
+
+RepeatKey := !RepeatKey
+If RepeatKey
+	SetTimer, SendTheKey, 250	; The "100" here is the number of milliseconds between repeats.
+Else
+	SetTimer, SendTheKey, Off
+    Send {Space}
+Return
+
+SendTheKey:
+	Send {Space Down}
+	
+Return
+
+
+
